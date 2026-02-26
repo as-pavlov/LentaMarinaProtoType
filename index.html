@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портал поставщика — Неотфактурированные поставки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Портал поставщика
+        </div>
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <button class="active" data-screen="screen-to" onclick="switchCabinet('screen-to')">
+                <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+                Специалист ТО
+            </button>
+            <button data-screen="screen-supplier" onclick="switchCabinet('screen-supplier')">
+                <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                Поставщик
+            </button>
+            <button data-screen="screen-commerce" onclick="switchCabinet('screen-commerce')">
+                <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                Коммерция
+            </button>
+            <button data-screen="screen-cpu" onclick="switchCabinet('screen-cpu')">
+                <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                ЦПУ
+            </button>
+            <button data-screen="screen-tk" onclick="switchCabinet('screen-tk')">
+                <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+                Сотрудник ТК
+            </button>
+            <button data-screen="screen-approver" onclick="switchCabinet('screen-approver')">
+                <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+                Согласующий СЗ
+            </button>
+            <button data-screen="screen-eo" onclick="switchCabinet('screen-eo')">
+                <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                Единое Окно
+            </button>
+        </nav>
+        <div class="sidebar-user">
+            <strong id="current-user-name">Иванов И.А.</strong>
+            <span id="current-user-role">Специалист по товарному учету</span>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-area">
+        <header class="top-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <button class="burger-btn" onclick="toggleSidebar()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <h1 id="page-title">Кабинет Специалиста ТО</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-sm btn-ghost" onclick="openModal('modal-notif')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="notif-count">3</span>
+                </button>
+                <button class="btn btn-sm btn-ghost" onclick="showScreen('screen-to')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- ====== КАБИНЕТ 1: СПЕЦИАЛИСТ ТО ====== -->
+            <div class="screen active" id="screen-to">
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">247</div><div class="stat-label">Всего НП</div></div>
+                    <div class="stat-card"><div class="stat-value">38</div><div class="stat-label">С ЦР</div></div>
+                    <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">Просрочено</div></div>
+                    <div class="stat-card"><div class="stat-value">5 дн.</div><div class="stat-label">Ср. обработка</div></div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по НП, поставщику, товару..." id="search-to" oninput="filterTable('to')"></div>
+                    <button class="btn btn-icon" onclick="openModal('modal-request')" title="Отправить запрос"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Запрос</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-upload')" title="Прикрепить документ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Документ</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-status')" title="Изменить статус"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Статус</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-comment')" title="Комментировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Коммент.</button>
+                    <button class="btn btn-icon" onclick="duplicateRequest()" title="Дублировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Дубль</button>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()" title="Выгрузка Excel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-import')" title="Импорт Excel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Импорт</button>
+                </div>
+
+                <div class="quick-filters">
+                    <span class="chip active" onclick="setFilter(this,'all')">Все</span>
+                    <span class="chip" onclick="setFilter(this,'cr')">С ЦР</span>
+                    <span class="chip" onclick="setFilter(this,'docs')">Некорректные документы</span>
+                    <span class="chip" onclick="setFilter(this,'pending')">На рассмотрении</span>
+                    <span class="chip" onclick="setFilter(this,'overdue')">Просрочено</span>
+                    <span class="chip" onclick="setFilter(this,'my')">Мои сохранённые</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="table-to"><thead><tr>
+                        <th><input type="checkbox" onclick="toggleAll(this,'to')"></th>
+                        <th></th><th>№ НП</th><th>Дата</th><th>Поставщик</th><th>Товар</th><th>Сумма, ₽</th><th>Тип</th><th>Статус</th><th>Срок</th><th>Ответств.</th><th>Портал</th><th>Действия</th>
+                    </tr></thead><tbody id="tbody-to"></tbody></table>
+                </div>
+                <div class="pagination"><span>Показано 1–20 из 247</span><div><button class="btn btn-sm">← Назад</button><button class="btn btn-sm">Далее →</button></div></div>
+
+                <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-sm" onclick="showScreen('screen-reports')" style="background:var(--info-light);color:var(--info);">📊 Отчёты (15)</button>
+                    <button class="btn btn-sm" onclick="showScreen('screen-dashboard')" style="background:var(--success-light);color:var(--success);">📈 Dashboard SLA</button>
+                    <button class="btn btn-sm" onclick="showScreen('screen-archive')">📁 Архив НП</button>
+                </div>
+            </div>
+
+            <!-- ====== ЭКРАН ОТЧЁТОВ ====== -->
+            <div class="screen" id="screen-reports">
+                <button class="btn btn-sm" onclick="showScreen('screen-to')" style="margin-bottom:12px;">← Назад к реестру</button>
+                <h2 style="margin-bottom:12px;font-size:16px;font-weight:700;">Отчёты по документам ФС</h2>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div class="detail-card" style="padding:14px;cursor:pointer;"><strong style="font-size:13px;">Оперативные отчёты</strong>
+                        <div style="font-size:12px;margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Реестр НП</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Отчёт по расхождениям (по типам)</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Отчёт по ценовым расхождениям</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Реестр НП (реальное время)</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Отчёт по расхождениям (ежедневно)</div>
+                        </div>
+                    </div>
+                    <div class="detail-card" style="padding:14px;cursor:pointer;"><strong style="font-size:13px;">Аналитические отчёты</strong>
+                        <div style="font-size:12px;margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Топ поставщиков по НП</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Топ поставщиков по ЦР</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Статусы документов от поставщиков</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Анализ ценовых расхождений</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Товары с частыми расхождениями</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Сроки обработки ЦР</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Штраф за несоответствие документов</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Поставки без блока и без причины</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">Поставки с блоком «О»</div>
+                            <div style="padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">НП с причиной «Ошибка в данных товара»/«Ошибка в датах»</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== ЭКРАН DASHBOARD SLA ====== -->
+            <div class="screen" id="screen-dashboard">
+                <button class="btn btn-sm" onclick="showScreen('screen-to')" style="margin-bottom:12px;">← Назад к реестру</button>
+                <h2 style="margin-bottom:12px;font-size:16px;font-weight:700;">Dashboard процесса НП</h2>
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">247</div><div class="stat-label">Всего НП</div></div>
+                    <div class="stat-card"><div class="stat-value">38</div><div class="stat-label">С ЦР</div></div>
+                    <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">Просрочено</div></div>
+                    <div class="stat-card"><div class="stat-value">5 дн.</div><div class="stat-label">Ср. обработка</div></div>
+                    <div class="stat-card"><div class="stat-value">85%</div><div class="stat-label">В рамках SLA</div></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+                    <div class="detail-card" style="padding:14px;"><strong style="font-size:13px;">SLA по этапам (цель: 5 дней)</strong>
+                        <div style="font-size:12px;margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Формирование → Анализ</span><span style="font-weight:600;">0.8 дн. / ≤1 дн.</span></div>
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Анализ → Запрос поставщику</span><span style="font-weight:600;">0.5 дн. / ≤1 дн.</span></div>
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Ответ поставщика</span><span style="font-weight:600;">1.8 дн. / ≤2 дн.</span></div>
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Анализ КС (при ЦР)</span><span style="font-weight:600;">0.7 дн. / ≤1 дн.</span></div>
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Согласование СЗ</span><span style="font-weight:600;">2.1 дн. / ≤3 дн.</span></div>
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Фактурирование</span><span style="font-weight:600;">0.3 дн. / ≤1 дн.</span></div>
+                        </div>
+                    </div>
+                    <div class="detail-card" style="padding:14px;"><strong style="font-size:13px;">Равномерность нагрузки</strong>
+                        <div style="font-size:12px;margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Иванов И.А.</span><span>42 НП</span></div>
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Петрова О.В.</span><span>38 НП</span></div>
+                            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>Сидоров К.М.</span><span>45 НП</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== ЭКРАН АРХИВ НП ====== -->
+            <div class="screen" id="screen-archive">
+                <button class="btn btn-sm" onclick="showScreen('screen-to')" style="margin-bottom:12px;">← Назад к реестру</button>
+                <h2 style="margin-bottom:12px;font-size:16px;font-weight:700;">Архив НП</h2>
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по Кредитору, Документу, Товару, Заказу..."></div>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                </div>
+                <div class="table-wrapper">
+                    <table><thead><tr><th>№ НП</th><th>Дата</th><th>Поставщик</th><th>Товар</th><th>Статус</th><th>Дата закрытия</th></tr></thead>
+                    <tbody>
+                        <tr><td>NP-0901</td><td>10.12.2025</td><td>ООО «Молочный край»</td><td>Молоко 3.2% 1л</td><td><span class="badge badge-ok">Отфактуровано</span></td><td>15.12.2025</td></tr>
+                        <tr><td>NP-0902</td><td>11.12.2025</td><td>ООО «Хлебозавод №5»</td><td>Хлеб белый 500г</td><td><span class="badge badge-ok">Отфактуровано</span></td><td>16.12.2025</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <!-- ====== КАБИНЕТ: СОГЛАСУЮЩИЙ СЗ ПО ЦР ====== -->
+            <div class="screen" id="screen-approver">
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">СЗ на согласование</div></div>
+                    <div class="stat-card"><div class="stat-value">2</div><div class="stat-label">Согласовано</div></div>
+                    <div class="stat-card"><div class="stat-value">1</div><div class="stat-label">Отклонено</div></div>
+                </div>
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по СЗ, поставщику..." id="search-approver"></div>
+                    <button class="btn btn-icon" onclick="viewDetail('NP-1001')" title="Просмотр"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Просмотр НП</button>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()" title="Excel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="table-approver"><thead><tr><th>№ СЗ</th><th>Дата</th><th>Тип</th><th>Поставщик</th><th>Сумма, ₽</th><th>ГЗ</th><th>Статус</th><th>Действия</th></tr></thead>
+                    <tbody>
+                        <tr><td>СЗ-001</td><td>20.01.2026</td><td>Сторнирование</td><td>ООО «Молочный край»</td><td>125 400</td><td>Молочная</td><td><span class="badge badge-cr">На согласовании</span></td><td><button class="btn btn-sm btn-primary">Согласовать</button> <button class="btn btn-sm">Отклонить</button></td></tr>
+                        <tr><td>СЗ-002</td><td>21.01.2026</td><td>Сторнирование</td><td>ООО «Хлебозавод №5»</td><td>45 200</td><td>Хлебобулочная</td><td><span class="badge badge-cr">На согласовании</span></td><td><button class="btn btn-sm btn-primary">Согласовать</button> <button class="btn btn-sm">Отклонить</button></td></tr>
+                        <tr><td>СЗ-003</td><td>22.01.2026</td><td>Фактурирование</td><td>ООО «Мясокомбинат»</td><td>89 700</td><td>Мясная</td><td><span class="badge badge-ok">Согласовано</span></td><td><button class="btn btn-sm" onclick="viewDetail('NP-1003')">Просмотр</button></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <!-- ====== КАБИНЕТ 2: ПОСТАВЩИК ====== -->
+            <div class="screen" id="screen-supplier">
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">14</div><div class="stat-label">Мои НП</div></div>
+                    <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Запросы</div></div>
+                    <div class="stat-card"><div class="stat-value">2</div><div class="stat-label">С ЦР</div></div>
+                </div>
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по НП, товару..." id="search-supplier" oninput="filterTable('supplier')"></div>
+                    <button class="btn btn-icon" onclick="openModal('modal-upload')" title="Прикрепить документ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Документ</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-status')" title="Изменить статус"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Статус</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-comment')" title="Комментировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Коммент.</button>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()" title="Выгрузка Excel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-import')" title="Импорт"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Импорт</button>
+                </div>
+                <div class="quick-filters">
+                    <span class="chip active" onclick="setFilter(this,'all')">Все</span>
+                    <span class="chip" onclick="setFilter(this,'cr')">С ЦР</span>
+                    <span class="chip" onclick="setFilter(this,'requests')">С запросами</span>
+                    <span class="chip" onclick="setFilter(this,'my')">Мои сохранённые</span>
+                </div>
+                <div class="table-wrapper">
+                    <table id="table-supplier"><thead><tr>
+                        <th><input type="checkbox" onclick="toggleAll(this,'supplier')"></th>
+                        <th></th><th>№ НП</th><th>Дата</th><th>Товар</th><th>Сумма, ₽</th><th>Тип</th><th>Статус</th><th>Запрос</th><th>Действия</th>
+                    </tr></thead><tbody id="tbody-supplier"></tbody></table>
+                </div>
+                <div class="pagination"><span>Показано 1–14 из 14</span><div><button class="btn btn-sm">← Назад</button><button class="btn btn-sm">Далее →</button></div></div>
+                <div style="margin-top:12px;"><button class="btn btn-icon" onclick="showScreen('screen-archive-reeval')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Архив переоценки</button></div>
+            </div>
+
+            <!-- ====== КАБИНЕТ 3: КОММЕРЧЕСКАЯ СЛУЖБА ====== -->
+            <div class="screen" id="screen-commerce">
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">38</div><div class="stat-label">НП с ЦР</div></div>
+                    <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">На согласов.</div></div>
+                    <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">Ожидает</div></div>
+                    <div class="stat-card"><div class="stat-value">3 дн.</div><div class="stat-label">Ср. время ЦР</div></div>
+                </div>
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по поставщику, товару, ГЗ..." id="search-commerce"></div>
+                    <button class="btn btn-icon" onclick="openModal('modal-request')" title="Запрос"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Запрос</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-upload')" title="Документ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Документ</button>
+                    <button class="btn btn-icon" onclick="viewDetail('NP-1001')" title="Просмотр"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Просмотр</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-status')" title="Статус"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Статус</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-comment')" title="Комментировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Коммент.</button>
+                    <button class="btn btn-icon" onclick="duplicateRequest()" title="Дублировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Дубль</button>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()" title="Excel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-import')" title="Импорт"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Импорт</button>
+                </div>
+                <div class="quick-filters">
+                    <span class="chip active" onclick="setFilter(this,'all')">Все ЦР</span>
+                    <span class="chip" onclick="setFilter(this,'my-gz')">Мои ГЗ</span>
+                    <span class="chip" onclick="setFilter(this,'pending-approval')">Ожидает согласования</span>
+                    <span class="chip" onclick="setFilter(this,'nds')">Расхождения НДС</span>
+                    <span class="chip" onclick="setFilter(this,'my')">Мои сохранённые</span>
+                </div>
+                <div class="table-wrapper">
+                    <table id="table-commerce"><thead><tr>
+                        <th><input type="checkbox" onclick="toggleAll(this,'commerce')"></th>
+                        <th></th><th>№ НП</th><th>Дата</th><th>Поставщик</th><th>Товар</th><th>SAP, ₽</th><th>Пост., ₽</th><th>Разн., ₽</th><th>ГЗ</th><th>Статус ЦР</th><th>СЗ</th><th>Действия</th>
+                    </tr></thead><tbody id="tbody-commerce"></tbody></table>
+                </div>
+                <div class="pagination"><span>Показано 1–20 из 38</span><div><button class="btn btn-sm">← Назад</button><button class="btn btn-sm">Далее →</button></div></div>
+
+                <div class="detail-card" style="padding:14px;margin-top:12px;">
+                    <strong style="font-size:13px;">Решение по выбранным НП с ЦР</strong>
+                    <div style="display:flex;gap:12px;margin-top:10px;align-items:flex-end;">
+                        <div class="form-group" style="margin:0;flex:0 0 200px;"><label style="font-size:11px;">Решение</label><select style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;"><option>— Выберите —</option><option>Ошибка Ленты</option><option>Запрос поставщику</option></select></div>
+                        <div class="form-group" style="margin:0;flex:1;"><label style="font-size:11px;">Комментарий (обязательно)</label><input type="text" placeholder="Причина решения..." style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;"></div>
+                        <button class="btn btn-primary btn-sm">Сохранить решение</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== КАБИНЕТ 4: ЦПУ ====== -->
+            <div class="screen" id="screen-cpu">
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">СЗ на обработку</div></div>
+                    <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Фактурирование</div></div>
+                </div>
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по НП, СЗ..." id="search-cpu"></div>
+                    <button class="btn btn-icon" onclick="viewDetail('NP-1001')" title="Просмотр"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Просмотр</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-upload')" title="Документ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Документ</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-status')" title="Статус"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Статус</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-comment')" title="Комментировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Коммент.</button>
+                    <button class="btn btn-icon" onclick="duplicateRequest()" title="Дублировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Дубль</button>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()" title="Excel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="table-cpu"><thead><tr><th>№ НП</th><th>Дата</th><th>Поставщик</th><th>Тип запроса</th><th>Статус СЗ</th><th>Статус НП</th><th>Документы</th><th>Действия</th></tr></thead><tbody id="tbody-cpu"></tbody></table>
+                </div>
+            </div>
+
+            <!-- ====== КАБИНЕТ 5: СОТРУДНИК ТК ====== -->
+            <div class="screen" id="screen-tk">
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">4</div><div class="stat-label">Запросы</div></div>
+                    <div class="stat-card"><div class="stat-value">1</div><div class="stat-label">Просрочено</div></div>
+                </div>
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по НП..." id="search-tk"></div>
+                    <button class="btn btn-icon" onclick="viewDetail('NP-1005')" title="Просмотр"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Просмотр</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-upload')" title="Документ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Документ</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-status')" title="Статус"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Статус</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-comment')" title="Комментировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Коммент.</button>
+                    <button class="btn btn-icon" onclick="duplicateRequest()" title="Дублировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Дубль</button>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()" title="Excel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="table-tk"><thead><tr><th>№ НП</th><th>Дата запроса</th><th>Поставщик</th><th>Товар</th><th>Описание запроса</th><th>Срок ответа</th><th>Документы</th><th>Действия</th></tr></thead><tbody id="tbody-tk"></tbody></table>
+                </div>
+            </div>
+
+            <!-- ====== КАБИНЕТ 6: ЕДИНОЕ ОКНО ====== -->
+            <div class="screen" id="screen-eo">
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">6</div><div class="stat-label">Запросы</div></div>
+                    <div class="stat-card"><div class="stat-value">2</div><div class="stat-label">В работе</div></div>
+                </div>
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по НП..." id="search-eo"></div>
+                    <button class="btn btn-icon" onclick="viewDetail('NP-1005')" title="Просмотр"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Просмотр</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-upload')" title="Документ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Документ</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-status')" title="Статус"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Статус</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-comment')" title="Комментировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Коммент.</button>
+                    <button class="btn btn-icon" onclick="duplicateRequest()" title="Дублировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Дубль</button>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()" title="Excel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="table-eo"><thead><tr><th>№ НП</th><th>Дата запроса</th><th>Поставщик</th><th>Товар</th><th>Описание запроса</th><th>Срок ответа</th><th>Документы</th><th>Действия</th></tr></thead><tbody id="tbody-eo"></tbody></table>
+                </div>
+            </div>
+
+            <!-- ====== DETAIL VIEW ====== -->
+            <div class="screen" id="screen-detail">
+                <button class="btn btn-sm" onclick="goBackFromDetail()" style="margin-bottom:12px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Назад к реестру
+                </button>
+                <div class="detail-card">
+                    <h3>Карточка НП: <span id="detail-np-id">NP-1001</span></h3>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Дата поставки</label><span id="d-date">15.01.2026</span></div>
+                        <div class="detail-field"><label>Поставщик</label><span id="d-supplier">ООО «Молочный край»</span></div>
+                        <div class="detail-field"><label>Товар</label><span id="d-product">Молоко 3.2% 1л</span></div>
+                        <div class="detail-field"><label>Сумма</label><span id="d-amount">125 400 ₽</span></div>
+                        <div class="detail-field"><label>Тип расхождения</label><span id="d-type">Ценовое</span></div>
+                        <div class="detail-field"><label>Статус</label><span id="d-status" class="badge badge-cr">Обнаружено ЦР</span></div>
+                        <div class="detail-field"><label>Номер заказа</label><span id="d-order">4500012345</span></div>
+                        <div class="detail-field"><label>Цена SAP</label><span id="d-price-sap">42.50 ₽</span></div>
+                        <div class="detail-field"><label>Цена поставщика</label><span id="d-price-sup">45.00 ₽</span></div>
+                        <div class="detail-field"><label>Срок в статусе</label><span id="d-days">3 дня</span></div>
+                        <div class="detail-field"><label>Ответственный</label><span id="d-resp">Иванов И.А.</span></div>
+                        <div class="detail-field"><label>На портале</label><span id="d-portal">Да</span></div>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <button class="btn btn-icon" onclick="openModal('modal-request')" title="Запрос"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Запрос</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-upload')" title="Документ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Документ</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-status')" title="Статус"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Статус</button>
+                    <button class="btn btn-icon" onclick="openModal('modal-comment')" title="Комментировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Коммент.</button>
+                    <button class="btn btn-icon" onclick="duplicateRequest()" title="Дублировать"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Дубль</button>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div>
+                        <h3 style="margin-bottom:8px;font-size:13px;font-weight:700;">История статусов</h3>
+                        <div class="detail-card" style="padding:14px;">
+                            <div style="font-size:12px;display:flex;flex-direction:column;gap:10px;">
+                                <div style="display:flex;gap:10px;align-items:flex-start;"><div style="width:7px;height:7px;border-radius:50%;background:var(--primary);margin-top:5px;flex-shrink:0;"></div><div><strong style="color:var(--text-secondary);font-size:11px;">15.01.2026 08:00</strong><br>Поставка не отфактурована</div></div>
+                                <div style="display:flex;gap:10px;align-items:flex-start;"><div style="width:7px;height:7px;border-radius:50%;background:var(--warning);margin-top:5px;flex-shrink:0;"></div><div><strong style="color:var(--text-secondary);font-size:11px;">16.01.2026 10:30</strong><br>Обнаружено ЦР на стороне поставщика</div></div>
+                                <div style="display:flex;gap:10px;align-items:flex-start;"><div style="width:7px;height:7px;border-radius:50%;background:var(--info);margin-top:5px;flex-shrink:0;"></div><div><strong style="color:var(--text-secondary);font-size:11px;">17.01.2026 14:15</strong><br>Запрос документов отправлен поставщику</div></div>
+                            </div>
+                        </div>
+                        <h3 style="margin:12px 0 8px;font-size:13px;font-weight:700;">Документы</h3>
+                        <div class="detail-card" style="padding:14px;">
+                            <div style="font-size:12px;display:flex;flex-direction:column;gap:8px;">
+                                <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>📄 Счёт-фактура_001.pdf</span><button class="btn btn-sm">Скачать</button></div>
+                                <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);"><span>📄 УПД_001.pdf</span><button class="btn btn-sm">Скачать</button></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom:8px;font-size:13px;font-weight:700;">Чат по НФ поставке</h3>
+                        <div class="chat-panel">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="chat-msg incoming">Добрый день! По поставке NP-1001 обнаружено ценовое расхождение. Просим предоставить корректные документы.<div class="msg-meta">Иванов И.А. · 16.01.2026 10:35</div></div>
+                                <div class="chat-msg outgoing">Добрый день. Проверим и направим исправленные документы.<div class="msg-meta">ООО «Молочный край» · 16.01.2026 15:20</div></div>
+                            </div>
+                            <div class="chat-input"><input type="text" placeholder="Написать сообщение..." id="chat-input-field"><button class="btn btn-primary btn-sm" onclick="sendChatMessage()">Отправить</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== АРХИВ ПЕРЕОЦЕНКИ ====== -->
+            <div class="screen" id="screen-archive-reeval">
+                <button class="btn btn-sm" onclick="showScreen('screen-supplier')" style="margin-bottom:12px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Назад
+                </button>
+                <h2 style="margin-bottom:12px;font-size:16px;font-weight:700;">Архив переоценки</h2>
+                <div class="toolbar">
+                    <div class="search-box"><input type="text" placeholder="Поиск по товару, заказу..."></div>
+                    <button class="btn btn-icon btn-accent" onclick="exportExcel()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
+                </div>
+                <div class="table-wrapper">
+                    <table><thead><tr><th>Дата</th><th>Товар</th><th>Заказ</th><th>Старая цена</th><th>Новая цена</th><th>Тип</th></tr></thead>
+                    <tbody>
+                        <tr><td>10.12.2025</td><td>Молоко 3.2% 1л</td><td>4500012345</td><td>40.00 ₽</td><td>42.50 ₽</td><td>РЗЦ</td></tr>
+                        <tr><td>05.11.2025</td><td>Сыр Российский 300г</td><td>4500012346</td><td>180.00 ₽</td><td>195.00 ₽</td><td>ЗЦ</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ====== МОДАЛЬНЫЕ ОКНА ====== -->
+<div class="modal-overlay" id="modal-request"><div class="modal">
+    <h2>Отправить запрос</h2>
+    <div class="form-group"><label>Тип запроса</label><select><option>Запрос корректных документов</option><option>Запрос уточнения по поставке</option><option>Запрос в грузовую зону</option><option>Запрос в Единое Окно</option></select></div>
+    <div class="form-group"><label>Получатель</label><select><option>Поставщик</option><option>Коммерческая служба</option><option>ЦПУ</option><option>Сотрудник ТК</option><option>Единое Окно</option></select></div>
+    <div class="form-group"><label>Текст запроса</label><textarea placeholder="Опишите запрос..."></textarea></div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('modal-request')">Отмена</button><button class="btn btn-primary" onclick="closeModal('modal-request')">Отправить</button></div>
+</div></div>
+
+<div class="modal-overlay" id="modal-upload"><div class="modal">
+    <h2>Прикрепить документ</h2>
+    <div class="upload-area" onclick="document.getElementById('file-input').click()">
+        <div class="upload-icon">📁</div>
+        <p>Перетащите файлы или нажмите для выбора</p>
+        <p style="font-size:11px;color:var(--text-tertiary);margin-top:3px;">PDF, JPEG — до 20 МБ</p>
+        <input type="file" id="file-input" style="display:none" multiple>
+    </div>
+    <div class="form-group"><label>Тип документа</label><select><option>Счёт-фактура</option><option>УПД</option><option>Акт</option><option>Накладная</option><option>Прочее</option></select></div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('modal-upload')">Отмена</button><button class="btn btn-primary" onclick="closeModal('modal-upload')">Загрузить</button></div>
+</div></div>
+
+<div class="modal-overlay" id="modal-status"><div class="modal">
+    <h2>Изменить статус</h2>
+    <div class="form-group"><label>Новый статус</label><select><option>Обнаружено ЦР на стороне поставщика</option><option>Подтверждено ЦР поставщиком</option><option>Не подтверждено ЦР поставщиком</option><option>Анализ ЦР ком службой</option><option>Поставка на рассмотрении</option><option>Согласовано сторно ЦР</option><option>Некорректные документы</option><option>Включено в СЗ на фактурирование вручную</option><option>Отфактуровано</option><option>Отфактуровано вручную</option></select></div>
+    <div class="form-group"><label>Комментарий</label><textarea placeholder="Причина изменения статуса..."></textarea></div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('modal-status')">Отмена</button><button class="btn btn-primary" onclick="closeModal('modal-status')">Сохранить</button></div>
+</div></div>
+
+<div class="modal-overlay" id="modal-comment"><div class="modal">
+    <h2>Комментировать</h2>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Комментарий будет добавлен ко всем выбранным поставкам</p>
+    <div class="form-group"><label>Текст комментария</label><textarea placeholder="Введите комментарий..."></textarea></div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('modal-comment')">Отмена</button><button class="btn btn-primary" onclick="closeModal('modal-comment')">Сохранить</button></div>
+</div></div>
+
+<div class="modal-overlay" id="modal-import"><div class="modal">
+    <h2>Импорт Excel</h2>
+    <div style="background:var(--warning-light);padding:10px 14px;border-radius:var(--radius-sm);margin-bottom:14px;font-size:12px;color:#92400e;display:flex;gap:8px;align-items:flex-start;">
+        <span style="flex-shrink:0;">⚠️</span>
+        <span>При импорте допускается изменение только ячеек, обозначенных как редактируемые. Добавление и удаление поставок запрещено.</span>
+    </div>
+    <div class="upload-area" onclick="document.getElementById('import-file').click()"><div class="upload-icon">📊</div><p>Выберите файл Excel для импорта</p><input type="file" id="import-file" style="display:none" accept=".xlsx,.xls"></div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('modal-import')">Отмена</button><button class="btn btn-primary" onclick="closeModal('modal-import')">Импортировать</button></div>
+</div></div>
+
+<div class="modal-overlay" id="modal-notif"><div class="modal">
+    <h2>Уведомления</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="detail-card" style="padding:12px;margin-bottom:0;cursor:pointer;"><div style="display:flex;gap:10px;align-items:flex-start;"><div style="width:32px;height:32px;border-radius:var(--radius-sm);background:var(--info-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">📄</div><div><strong style="font-size:12.5px;">Новый запрос по NP-1003</strong><p style="font-size:11.5px;color:var(--text-secondary);margin-top:1px;">Поставщик загрузил документы · 5 мин назад</p></div></div></div>
+        <div class="detail-card" style="padding:12px;margin-bottom:0;cursor:pointer;"><div style="display:flex;gap:10px;align-items:flex-start;"><div style="width:32px;height:32px;border-radius:var(--radius-sm);background:var(--success-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">✅</div><div><strong style="font-size:12.5px;">СЗ согласована по NP-1001</strong><p style="font-size:11.5px;color:var(--text-secondary);margin-top:1px;">Согласовано сторно ЦР · 1 час назад</p></div></div></div>
+        <div class="detail-card" style="padding:12px;margin-bottom:0;cursor:pointer;"><div style="display:flex;gap:10px;align-items:flex-start;"><div style="width:32px;height:32px;border-radius:var(--radius-sm);background:var(--error-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">⏰</div><div><strong style="font-size:12.5px;">Просрочка по NP-1007</strong><p style="font-size:11.5px;color:var(--text-secondary);margin-top:1px;">Превышен срок ответа поставщика · 2 часа назад</p></div></div></div>
+    </div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('modal-notif')">Закрыть</button></div>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
